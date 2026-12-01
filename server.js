@@ -1,4 +1,4 @@
-import db from './database/database.js';
+import db from './src/database/database.js';
 import { loggerMiddleware } from './src/middleware/index.js';
 import express, { json, urlencoded } from 'express';
 
