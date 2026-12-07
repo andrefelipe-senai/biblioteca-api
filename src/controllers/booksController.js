@@ -13,8 +13,8 @@ class BooksController {
         res.status(200).json({
             "status": "OK",
             "code": 200,
-            "message": "Product list:",
-            "products": []
+            "message": "Books list:",
+            "Books": []
         });
     }
 }
