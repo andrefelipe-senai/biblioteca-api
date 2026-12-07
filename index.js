@@ -4,4 +4,4 @@ dotenv.config();
 
 const PORT = process.env.NODE_PORT || 3000
 
-app.listen(PORT, () => {console.log('Servidor rodando na porta ' + PORT)});
+app.listen(PORT, () => {console.log('Server running on port ' + PORT)});
