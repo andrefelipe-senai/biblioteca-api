@@ -1,11 +1,11 @@
-import BookModel from '../models/booksModel.js'
+import BookModel from '../models/bookModel.js'
 
-class BooksController {
+class BookController {
     static create(req, res) {
         let book = new BookModel(req.body)
 
         book.create()
-            .then(() => {
+            .then((result) => {
                 res.status(201).json({
                     "status": "Created",
                     "code": 201,
@@ -13,8 +13,8 @@ class BooksController {
                     "book": book
                 });
             }) 
-            .catch((error) => {
-                console.log('Failed to create the book:', error);
+            .catch((err) => {
+                console.log('Failed to create the book:', err);
                 res.status(500).json({
                     "status": "Error",
                     "code": 500,
@@ -33,4 +33,4 @@ class BooksController {
     }
 }
 
-export default BooksController;
+export default BookController;

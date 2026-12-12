@@ -2,8 +2,11 @@ import db from '../database/database.js';
 
 class BookModel {
     constructor ({
-        id=null, title, author, pages 
-    }) {
+        id,
+        title,
+        author,
+        pages
+    } ={}) {
         this.id = id,
         this.title = title,
         this.author = author,
@@ -15,15 +18,21 @@ class BookModel {
             title: this.title,
             author: this.author,
             pages: this.pages
-        }) .then((result) => {
-                this.id = result[0];
-                return this;
+        
+        }).then((result) => {
+            this.id = result[0];
+            return this;
         })
     }
 
     update(){}
+
     delete(){}
-    list(){}
+
+    static list(){
+        return db("books")
+            .select()
+    }
 }
 
 export default BookModel

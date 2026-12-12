@@ -1,8 +1,8 @@
-import booksRoutes from './booksRoutes.js';
+import bookRoutes from './bookRoutes.js';
 import { Router } from 'express';
 
 const router = Router();
 
-router.use('/books', booksRoutes);
+router.use('/books', bookRoutes);
 
 export default router;
