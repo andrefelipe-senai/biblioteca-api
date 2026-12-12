@@ -1,35 +1,36 @@
 import BookModel from '../models/bookModel.js'
 
 class BookController {
-    static create(req, res) {
-        let book = new BookModel(req.body)
+    static async create(req, res) {
+        try {
+            let book = new BookModel(req.body);
+            await book.create();
 
-        book.create()
-            .then((result) => {
-                res.status(201).json({
+                return res.status(201).json({
                     "status": "Created",
                     "code": 201,
                     "message": "The book has been created successfully.",
                     "book": book
                 });
-            }) 
-            .catch((err) => {
-                console.log('Failed to create the book:', err);
-                res.status(500).json({
-                    "status": "Error",
-                    "code": 500,
-                    "message": "Failed to create the book"
-                })
-            })
+        } catch (err) {
+                // next(err)
+                }
     }
     
-    static list(req, res) {
-        res.status(200).json({
-            "status": "OK",
-            "code": 200,
-            "message": "Books list:",
-            "Books": []
-        });
+    static async list(req, res) {
+        try {
+            const books = await BookModel.list();
+
+            return res.status(200).json({
+                "status": "OK",
+                "code": 200,
+                "message": "Books list:",
+                "Books": books
+            });
+        } catch (err) {
+            //next(err)
+        }
+        
     }
 }
 

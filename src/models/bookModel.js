@@ -13,16 +13,21 @@ class BookModel {
         this.pages = pages
     }
 
-    create(){
-        return db('books').insert({
-            title: this.title,
-            author: this.author,
-            pages: this.pages
-        
-        }).then((result) => {
-            this.id = result[0];
-            return this;
-        })
+    async create(){
+        try {
+            const result = await db('books')
+                .insert({
+                    title: this.title,
+                    author: this.author,
+                    pages: this.pages    
+                });
+
+                this.id = result[0];
+                return this;
+
+        } catch (err) {
+            //next(err))
+        }
     }
 
     update(){}
@@ -31,7 +36,7 @@ class BookModel {
 
     static list(){
         return db("books")
-            .select()
+            .select('id', 'title', 'author', 'pages')
     }
 }
 
