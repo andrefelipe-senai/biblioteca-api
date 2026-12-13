@@ -4,7 +4,7 @@ import {Router} from 'express';
 const router = Router();
 
 router.post('/', BookController.create);
-router.post('/:id', BookController.update);
+router.patch('/:id', BookController.update);
 router.get('/', BookController.list);
 
 export default router;

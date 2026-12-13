@@ -70,7 +70,9 @@ class BookModel {
         }
 
         if (Object.keys(updatedBook).length === 0) {
-            return currentBook;
+            const err = new Error('At least one valid field is required for update.'); 
+            err.statusCode = 400;  
+            throw err;
         } 
 
         await db('books')
