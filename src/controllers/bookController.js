@@ -1,23 +1,23 @@
 import BookModel from '../models/bookModel.js'
 
 class BookController {
-    static async create(req, res) {
+    static async create(req, res, next) {
         try {
             let book = new BookModel(req.body);
             await book.create();
 
-                return res.status(201).json({
-                    "status": "Created",
-                    "code": 201,
-                    "message": "The book has been created successfully.",
-                    "book": book
-                });
+            return res.status(201).json({
+                "status": "Created",
+                "code": 201,
+                "message": "The book has been created successfully.",
+                "book": book
+            });
         } catch (err) {
-                // next(err)
-                }
+            next(err)
+        }
     }
     
-    static async list(req, res) {
+    static async list(req, res, next) {
         try {
             const books = await BookModel.list();
 
@@ -28,10 +28,10 @@ class BookController {
                 "Books": books
             });
         } catch (err) {
-            //next(err)
-        }
-        
+            next(err)
+        }  
     }
+
 }
 
 export default BookController;

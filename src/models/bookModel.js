@@ -14,24 +14,31 @@ class BookModel {
     }
 
     async create(){
-        try {
-            const result = await db('books')
-                .insert({
-                    title: this.title,
-                    author: this.author,
-                    pages: this.pages    
-                });
 
-                this.id = result[0];
-                return this;
-
-        } catch (err) {
-            //next(err))
+        if (!this.title || !this.author) {
+            const err = new Error('Title and author are required.');
+            err.statusCode =  400;
+            throw err;
         }
+
+        if (!Number.isInteger(this.pages) || this.pages <= 0) {
+            const err = new Error('"Pages" must be a positive integer.');
+            err.statusCode = 400;
+            throw err;
+        }
+
+        const result = await db('books')
+            .insert({
+                title: this.title,
+                author: this.author,
+                pages: this.pages    
+            });
+
+            this.id = result[0];
+            return this;
     }
 
     update(){}
-
     delete(){}
 
     static list(){

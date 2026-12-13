@@ -1,2 +1,4 @@
 import loggerMiddleware from './logger.js';
-export { loggerMiddleware };
+import errorMiddleware from './errorMiddleware.js';
+
+export { loggerMiddleware, errorMiddleware };
