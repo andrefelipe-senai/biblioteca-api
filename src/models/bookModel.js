@@ -1,16 +1,11 @@
 import db from '../database/database.js';
 
 class BookModel {
-    constructor ({
-        id,
-        title,
-        author,
-        pages
-    } ={}) {
-        this.id = id,
-        this.title = title,
-        this.author = author,
-        this.pages = pages
+    constructor ({ id, title, author, pages } ={}) {
+        this.id = id;
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
     }
 
     async create(){
@@ -21,11 +16,12 @@ class BookModel {
             throw err;
         }
 
-        if (!Number.isInteger(this.pages) || this.pages <= 0) {
+        if (this.pages !== undefined && (!Number.isInteger(this.pages) || this.pages <= 0)) {
             const err = new Error('"Pages" must be a positive integer.');
             err.statusCode = 400;
             throw err;
         }
+
 
         const result = await db('books')
             .insert({
@@ -38,12 +34,56 @@ class BookModel {
             return this;
     }
 
-    update(){}
+    findById(){
+        return db('books')
+            .select('id', 'title', 'author', 'pages')
+            .where({ id: this.id }).first();
+    }
+
+    async update(){
+        const currentBook = await this.findById();
+
+        const updatedBook = {}
+
+        if (!currentBook) {
+            const err = new Error('Book not found.')
+            err.statusCode = 404;
+            throw err;
+        }
+
+        if (this.title !== undefined) {
+            updatedBook.title = this.title;
+        }
+
+        if (this.author !== undefined) {
+            updatedBook.author = this.author;
+        }
+
+        if (this.pages !== undefined) {
+            if (!Number.isInteger(this.pages) || this.pages <= 0) {
+                const err = new Error('"Pages" must be a positive integer.');
+                err.statusCode = 400;
+                throw err;
+            }
+    
+            updatedBook.pages = this.pages;
+        }
+
+        if (Object.keys(updatedBook).length === 0) {
+            return currentBook;
+        } 
+
+        await db('books')
+            .where({ id: this.id })
+            .update(updatedBook);
+        return await this.findById();
+    }
+
     delete(){}
 
     static list(){
-        return db("books")
-            .select('id', 'title', 'author', 'pages')
+        return db('books')
+            .select('id', 'title', 'author', 'pages');
     }
 }
 

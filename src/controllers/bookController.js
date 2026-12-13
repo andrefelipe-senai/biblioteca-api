@@ -13,8 +13,26 @@ class BookController {
                 "book": book
             });
         } catch (err) {
-            next(err)
+            next(err);
         }
+    }   
+
+    static async update(req, res, next) {
+        try {
+            let { id } = req.params;
+            let { title, author, pages } = req.body;
+            let book = new BookModel({ id, title, author, pages});
+            let updatedBook = await book.update();
+
+            return res.status(200).json({
+                "status": "Ok",
+                "code": 200,
+                "message": "The book has been successfully updated.",
+                "book": updatedBook
+            });
+        } catch (err) {
+            next(err);
+        }   
     }
     
     static async list(req, res, next) {
@@ -28,7 +46,7 @@ class BookController {
                 "Books": books
             });
         } catch (err) {
-            next(err)
+            next(err);
         }  
     }
 
