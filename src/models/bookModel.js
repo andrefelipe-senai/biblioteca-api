@@ -4,7 +4,7 @@ class BookModel {
     constructor ({ id, title, author, pages } ={}) {
         this.id = id;
         this.title = title;
-        this.author = author;
+        this.author = author; // needs an update to new table
         this.pages = pages;
     }
 
