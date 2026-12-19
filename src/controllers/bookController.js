@@ -15,7 +15,7 @@ class BookController {
         } catch (err) {
             next(err);
         }
-    }   
+    };
 
     static async update(req, res, next) {
         try {
@@ -33,7 +33,7 @@ class BookController {
         } catch (err) {
             next(err);
         }   
-    }
+    };
     
     static async list(req, res, next) {
         try {
@@ -48,7 +48,7 @@ class BookController {
         } catch (err) {
             next(err);
         }  
-    }
+    };
 
 }
 

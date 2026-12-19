@@ -6,7 +6,7 @@ class BookModel {
         this.title = title;
         this.author = author; // needs an update to new table
         this.pages = pages;
-    }
+    };
 
     async create(){
 
@@ -14,13 +14,13 @@ class BookModel {
             const err = new Error('Title and author are required.');
             err.statusCode =  400;
             throw err;
-        }
+        };
 
         if (this.pages !== undefined && (!Number.isInteger(this.pages) || this.pages <= 0)) {
             const err = new Error('"Pages" must be a positive integer.');
             err.statusCode = 400;
             throw err;
-        }
+        };
 
 
         const result = await db('books')
@@ -89,4 +89,4 @@ class BookModel {
     }
 }
 
-export default BookModel
+export default BookModel;

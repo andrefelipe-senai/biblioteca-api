@@ -6,7 +6,9 @@ const app = express();
 
 app.use(json());
 app.use(urlencoded({ extended: true }));
+
 app.use(loggerMiddleware);
+
 app.use('/api', routes);
 
 app.use(errorMiddleware);
