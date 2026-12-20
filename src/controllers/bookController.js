@@ -3,7 +3,16 @@ import BookModel from '../models/bookModel.js'
 class BookController {
     static async create(req, res, next) {
         try {
-            let book = new BookModel(req.body);
+            const { title, pages, quantity, is_available } = req.body;
+            const user_id = req.body.user_id || 1;
+            const book = new BookModel({
+                user_id, 
+                title, 
+                pages, 
+                quantity: quantity !== undefined ? quantity : 1, 
+                is_available: is_available !== undefined ? is_available : true
+            });
+
             await book.create();
 
             return res.status(201).json({
@@ -33,6 +42,32 @@ class BookController {
         } catch (err) {
             next(err);
         }   
+    }
+
+    static async findById(req, res, next) {
+        try {
+            const { id } = req.params;
+            const bookId = Number(id);
+
+            if (!Number.isInteger(bookId) || bookId <= 0) {
+                const err = new Error('The id must be an integer greater than 0.');
+                err.statusCode = 400;
+                throw err;
+            }
+
+            const book = await BookModel.findById(bookId);
+
+            if (!book) {
+                const err = new Error('Book not found.');
+                err.statusCode = 404;
+                throw err;
+            }
+
+        return res.status(200).json(book);
+
+        } catch (err) {
+            next(err)
+        }
     }
     
     static async list(req, res, next) {
