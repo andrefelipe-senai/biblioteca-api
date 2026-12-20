@@ -15,13 +15,13 @@ class BookController {
         } catch (err) {
             next(err);
         }
-    };
+    }
 
     static async update(req, res, next) {
         try {
             let { id } = req.params;
             let { title, author, pages } = req.body;
-            let book = new BookModel({ id, title, author, pages});
+            let book = new BookModel({ id, title, author, pages });
             let updatedBook = await book.update();
 
             return res.status(200).json({
@@ -33,7 +33,7 @@ class BookController {
         } catch (err) {
             next(err);
         }   
-    };
+    }
     
     static async list(req, res, next) {
         try {
@@ -48,7 +48,7 @@ class BookController {
         } catch (err) {
             next(err);
         }  
-    };
+    }
 
 }
 

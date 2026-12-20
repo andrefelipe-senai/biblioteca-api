@@ -1,5 +1,5 @@
 import BookController from '../controllers/bookController.js';
-import {Router} from 'express';
+import { Router } from 'express';
 
 const router = Router();
 

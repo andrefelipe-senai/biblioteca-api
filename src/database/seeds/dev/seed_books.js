@@ -9,4 +9,4 @@ export async function seed(knex) {
       pages: 300
     },
   ]);
-};
+}
