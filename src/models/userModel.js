@@ -9,14 +9,13 @@ class UserModel {
     }
 
     async create() {
-        const result = await db('users').insert({
+        const [id] = await db('users').insert({
             name: this.name,
             email: this.email,
             password: this.password
         });
 
-        this.id = result[0];
-        return this;
+        this.id = id;
     }
 }   
 

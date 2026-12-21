@@ -22,7 +22,7 @@ class BookModel {
     }
 
     async create(){
-        const result = await db('books')
+        const [id] = await db('books')
             .insert({
                 user_id: this.user_id,
                 title: this.title,
@@ -31,8 +31,7 @@ class BookModel {
                 is_available: this.is_available   
             });
 
-        this.id = result[0];
-        return this;
+        this.id = id;
     }
 
     static async findById(id){

@@ -28,10 +28,10 @@ class BookController {
 
     static async update(req, res, next) {
         try {
-            let { id } = req.params;
-            let { title, author, pages } = req.body;
-            let book = new BookModel({ id, title, author, pages });
-            let updatedBook = await book.update();
+            const { id } = req.params;
+            const { title, author, pages } = req.body;
+            const book = new BookModel({ id, title, author, pages });
+            const updatedBook = await book.update();
 
             return res.status(200).json({
                 "status": "Ok",

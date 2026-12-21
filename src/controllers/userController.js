@@ -4,7 +4,7 @@ import Password from '../utils/password.js';
 class UserController {
     static async create(req, res, next) {
         try {
-            let { name, email, password } = req.body;
+            const { name, email, password } = req.body;
 
             if (
                 typeof name !== 'string' || !name.trim() || 
@@ -23,10 +23,10 @@ class UserController {
             }
 
             const hashedPassword = await Password.hash(password)
-
-            let user = new UserModel({ name, email, password: hashedPassword });
+            const user = new UserModel({ name, email, password: hashedPassword });
+            
             await user.create();
-
+            
             return res.status(201).json({
                 "status": "created",
                 "code": 201,
