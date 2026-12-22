@@ -17,6 +17,20 @@ class UserModel {
 
         this.id = id;
     }
+
+    static async findById(id) {
+        const userData = await db('users')
+            .select('id', 'name', 'email')
+            .where({ id }).first();
+        
+        if (!userData) return null;
+        
+        return userData;
+    }
+
+    static async findByEmail() {
+        
+    }
 }   
 
 export default UserModel;

@@ -38,10 +38,10 @@ class BookModel {
         const bookData = await db('books')
             .select('*')
             .where({ id }).first();
+            
+        if (!bookData) return null;
 
-            if (!bookData) return null;
-
-            return bookData;
+        return bookData;
     }
 
     async update(data){   

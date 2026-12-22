@@ -164,7 +164,6 @@ class BookController {
             }
 
             return res.status(200).json(book);
-
         } catch (err) {
             next(err);
         }

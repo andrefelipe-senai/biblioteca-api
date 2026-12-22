@@ -37,6 +37,32 @@ class UserController {
             next(err)
         }
     }
+
+    static async getById(req, res, next) {
+        try {
+            const { id } = req.params;
+            const userId = Number(id);
+
+            if (!Number.isInteger(userId) || userId <= 0) {
+                const err = new Error('Id must be an integer greater than 0.');
+                err.statusCode = 400;
+                throw err;
+            }
+
+            const user = await UserModel.findById(userId)
+
+            if (!user) {
+                const err = new Error('User not found.');
+                err.statusCode = 404;
+                throw err;
+            }
+
+            return res.status(200).json(user)
+        } catch (err) {
+            next(err);
+        }
+    }
+
 }
 
 export default UserController;
