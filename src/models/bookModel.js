@@ -40,41 +40,14 @@ class BookModel {
             .where({ id }).first();
 
             if (!bookData) return null;
+
             return bookData;
     }
 
-    async update(){
-        const currentBook = await BookModel.findById(this.id);
-
-        if (!currentBook) {
-            const err = new Error('Book not found.')
-            err.statusCode = 404;
-            throw err;
-        }
-        const updatedBook = {}
-
-
-        if (this.title !== undefined) updatedBook.title = this.title;
-
-        if (this.pages !== undefined) {
-            if (!Number.isInteger(this.pages) || this.pages <= 0) {
-                const err = new Error('"Pages" must be a positive integer.');
-                err.statusCode = 400;
-                throw err;
-            }
-    
-            updatedBook.pages = this.pages;
-        }
-
-        if (Object.keys(updatedBook).length === 0) {
-            const err = new Error('At least one valid field is required for update.'); 
-            err.statusCode = 400;  
-            throw err;
-        } 
-
+    async update(data){   
         await db('books')
             .where({ id: this.id })
-            .update(updatedBook);
+            .update(data);            
         return await BookModel.findById(this.id);
     }
 
@@ -82,7 +55,7 @@ class BookModel {
 
     static list(){
         return db('books')
-            .select('id', 'title', 'pages');
+            .select('*');
     }
 }
 

@@ -7,7 +7,7 @@ class UserController {
             const { name, email, password } = req.body;
 
             if (
-                typeof name !== 'string' || !name.trim() || 
+                typeof name !== 'string' || !name.trim() || // will be updated to accept only letters
                 typeof email !== 'string' || !email.trim() || 
                 typeof password !== 'string' || !password.trim() 
             ) { 
