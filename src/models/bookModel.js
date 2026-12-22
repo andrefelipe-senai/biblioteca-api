@@ -41,7 +41,7 @@ class BookModel {
             
         if (!bookData) return null;
 
-        return bookData;
+        return new BookModel(bookData);
     }
 
     async update(data){   
