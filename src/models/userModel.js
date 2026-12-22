@@ -25,11 +25,17 @@ class UserModel {
         
         if (!userData) return null;
         
-        return userData;
+        return new UserModel(userData);
     }
 
-    static async findByEmail() {
-        
+    static async findByEmail(email) {
+        const userData = await db('users')
+            .select('*')
+            .where({ email }).first();
+
+        if (!userData) return null;
+
+        return new UserModel(userData);
     }
 }   
 
