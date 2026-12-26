@@ -74,8 +74,8 @@ class UserController {
                 "message": "The user has been created."
             });
 
-        } catch (err) {
-            next(err)
+        } catch (error) {
+            next(error)
         }
     }
 
@@ -91,7 +91,6 @@ class UserController {
             }
 
             const user = await UserModel.findById(userId)
-
             if (!user) {
                 const err = new Error('User not found.');
                 err.statusCode = 404;
@@ -99,23 +98,17 @@ class UserController {
             }
 
             return res.status(200).json(user)
-        } catch (err) {
-            next(err);
+        } catch (error) {
+            next(error);
         }
     }
 
     static async list(req, res, next) {
         try {
             const users = await UserModel.list(); 
-
-            return res.status(200).json({
-                "status": "created",
-                "code": 201,
-                "message": "User list.",
-                "Users": users
-            });
-        } catch (err) {
-            next(err);
+            return res.status(200).json(users);
+        } catch (error) {
+            next(error);
         }
 
     }

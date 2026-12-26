@@ -57,8 +57,8 @@ class BookController {
                 "message": "The book has been created successfully.",
                 "book": book
             });
-        } catch (err) {
-            next(err);
+        } catch (error) {
+            next(error);
         }
     }
 
@@ -139,8 +139,8 @@ class BookController {
                 "message": "The book has been successfully updated.",
                 "book": updatedBook
             });
-        } catch (err) {
-            next(err);
+        } catch (error) {
+            next(error);
         }   
     }
 
@@ -164,23 +164,17 @@ class BookController {
             }
 
             return res.status(200).json(book);
-        } catch (err) {
-            next(err);
+        } catch (error) {
+            next(error);
         }
     }
     
     static async list(req, res, next) {
         try {
             const books = await BookModel.list();
-
-            return res.status(200).json({
-                "status": "OK",
-                "code": 200,
-                "message": "Books list.",
-                "Books": books
-            });
-        } catch (err) {
-            next(err);
+            return res.status(200).json(books);
+        } catch (error) {
+            next(error);
         }  
     }
 
