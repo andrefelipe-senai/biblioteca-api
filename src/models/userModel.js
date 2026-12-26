@@ -9,11 +9,12 @@ class UserModel {
     }
 
     async create() {
-        const [id] = await db('users').insert({
-            name: this.name,
-            email: this.email,
-            password: this.password
-        });
+        const [id] = await db('users')
+            .insert({
+                name: this.name,
+                email: this.email,
+                password: this.password
+            });
 
         this.id = id;
     }
@@ -37,6 +38,13 @@ class UserModel {
 
         return new UserModel(userData);
     }
+
+    static list() {
+        return db('users')
+            .select('id', 'name', 'email')
+    }
 }   
+
+    
 
 export default UserModel;
