@@ -1,5 +1,5 @@
 export default function(err, req, res, next) {
-    console.log('Aplication error', err.stack || err.message);
+    console.log('Application error', err.stack || err.message);
 
     const statusCode = err.statusCode || err.status || 500;
 

@@ -1,8 +1,6 @@
 import dotenv from 'dotenv';
-import { fileURLToPath } from 'node:url';
 
-dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url))});
-
+dotenv.config();
 
 export default {
     development: {
@@ -18,10 +16,10 @@ export default {
         max: 10,
       },
       migrations: {
-        directory: './database/migrations'
+        directory: './src/database/migrations'
       },
       seeds: {
-        directory: './database/seeds/dev'
+        directory: './src/database/seeds/dev'
       }
     }
   }
