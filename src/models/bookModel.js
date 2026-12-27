@@ -21,6 +21,21 @@ class BookModel {
         this.updated_at = updated_at;
     }
 
+    static list(){
+        return db('books')
+            .select('*');
+    }
+
+    static async findById(id){
+        const bookData = await db('books')
+            .select('*')
+            .where({ id }).first();
+            
+        if (!bookData) return null;
+
+        return new BookModel(bookData);
+    }
+
     async create(){
         const [id] = await db('books')
             .insert({
@@ -34,16 +49,6 @@ class BookModel {
         this.id = id;
     }
 
-    static async findById(id){
-        const bookData = await db('books')
-            .select('*')
-            .where({ id }).first();
-            
-        if (!bookData) return null;
-
-        return new BookModel(bookData);
-    }
-
     async update(data){   
         await db('books')
             .where({ id: this.id })
@@ -51,12 +56,8 @@ class BookModel {
         return await BookModel.findById(this.id);
     }
 
-    delete(){}
+    //delete(){}
 
-    static list(){
-        return db('books')
-            .select('*');
-    }
 }
 
 export default BookModel;

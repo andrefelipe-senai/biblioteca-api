@@ -2,6 +2,41 @@ import UserModel from '../models/userModel.js';
 import Password from '../utils/password.js';
 
 class UserController {
+    
+    static async list(req, res, next) {
+        try {
+            const users = await UserModel.list(); 
+            return res.status(200).json(users);
+        } catch (error) {
+            next(error);
+        }
+
+    }
+    
+    static async getById(req, res, next) {
+        try {
+            const { id } = req.params;
+            const userId = Number(id);
+
+            if (!Number.isInteger(userId) || userId <= 0) {
+                const err = new Error('Id must be an integer greater than 0.');
+                err.statusCode = 400;
+                throw err;
+            }
+
+            const user = await UserModel.findById(userId)
+            if (!user) {
+                const err = new Error('User not found.');
+                err.statusCode = 404;
+                throw err;
+            }
+
+            return res.status(200).json(user)
+        } catch (error) {
+            next(error);
+        }
+    }
+
     static async create(req, res, next) {
         try {
             const { name, email, password } = req.body || {};
@@ -77,40 +112,6 @@ class UserController {
         } catch (error) {
             next(error)
         }
-    }
-
-    static async getById(req, res, next) {
-        try {
-            const { id } = req.params;
-            const userId = Number(id);
-
-            if (!Number.isInteger(userId) || userId <= 0) {
-                const err = new Error('Id must be an integer greater than 0.');
-                err.statusCode = 400;
-                throw err;
-            }
-
-            const user = await UserModel.findById(userId)
-            if (!user) {
-                const err = new Error('User not found.');
-                err.statusCode = 404;
-                throw err;
-            }
-
-            return res.status(200).json(user)
-        } catch (error) {
-            next(error);
-        }
-    }
-
-    static async list(req, res, next) {
-        try {
-            const users = await UserModel.list(); 
-            return res.status(200).json(users);
-        } catch (error) {
-            next(error);
-        }
-
     }
 
 }

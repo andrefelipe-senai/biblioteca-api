@@ -1,8 +1,3 @@
-import dotenv from 'dotenv';
-import { fileURLToPath } from 'node:url';
-
-dotenv.config({ path: fileURLToPath(new URL('../../.env', import.meta.url))});
-
 export default function(err, req, res, next) {
     console.log('Aplication error', err.stack || err.message);
 

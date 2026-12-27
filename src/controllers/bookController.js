@@ -1,6 +1,41 @@
 import BookModel from '../models/bookModel.js'
 
 class BookController {
+
+    static async list(req, res, next) {
+        try {
+            const books = await BookModel.list();
+            return res.status(200).json(books);
+        } catch (error) {
+            next(error);
+        }  
+    }
+    
+    static async getById(req, res, next) {
+        try {
+            const { id } = req.params;
+            const bookId = Number(id);
+
+            if (!Number.isInteger(bookId) || bookId <= 0) {
+                const err = new Error('The id must be an integer greater than 0.');
+                err.statusCode = 400;
+                throw err;
+            }
+
+            const book = await BookModel.findById(bookId);
+
+            if (!book) {
+                const err = new Error('Book not found.');
+                err.statusCode = 404;
+                throw err;
+            }
+
+            return res.status(200).json(book);
+        } catch (error) {
+            next(error);
+        }
+    }
+    
     static async create(req, res, next) {
         try {
             const { title, pages, quantity, is_available, user_id: bodyUserId } = req.body || {};
@@ -139,40 +174,6 @@ class BookController {
         } catch (error) {
             next(error);
         }   
-    }
-
-    static async getById(req, res, next) {
-        try {
-            const { id } = req.params;
-            const bookId = Number(id);
-
-            if (!Number.isInteger(bookId) || bookId <= 0) {
-                const err = new Error('The id must be an integer greater than 0.');
-                err.statusCode = 400;
-                throw err;
-            }
-
-            const book = await BookModel.findById(bookId);
-
-            if (!book) {
-                const err = new Error('Book not found.');
-                err.statusCode = 404;
-                throw err;
-            }
-
-            return res.status(200).json(book);
-        } catch (error) {
-            next(error);
-        }
-    }
-    
-    static async list(req, res, next) {
-        try {
-            const books = await BookModel.list();
-            return res.status(200).json(books);
-        } catch (error) {
-            next(error);
-        }  
     }
 
 }
