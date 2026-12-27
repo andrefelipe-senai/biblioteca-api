@@ -69,9 +69,9 @@ class UserController {
             await user.create();
             
             return res.status(201).json({
-                "status": "created",
-                "code": 201,
-                "message": "The user has been created."
+                id: user.id,
+                name: user.name,
+                email: user.email
             });
 
         } catch (error) {

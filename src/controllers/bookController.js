@@ -3,8 +3,9 @@ import BookModel from '../models/bookModel.js'
 class BookController {
     static async create(req, res, next) {
         try {
-            const { title, pages, quantity, is_available } = req.body || {};
-            const user_id = req.body.user_id || 1; // will be updated after login
+            const { title, pages, quantity, is_available, user_id: bodyUserId } = req.body || {};
+            const user_id = bodyUserId || 1
+            // user_id will be updated after login
 
             if (typeof title !== 'string' || !title.trim()) {
                 const err = new Error('The title must be a valid string.');
@@ -52,10 +53,11 @@ class BookController {
             await book.create();
 
             return res.status(201).json({
-                "status": "Created",
-                "code": 201,
-                "message": "The book has been created successfully.",
-                "book": book
+                id: book.id,
+                title: book.title,
+                pages: book.pages,
+                quantity: book.quantity,
+                is_available: book.is_available
             });
         } catch (error) {
             next(error);
@@ -133,12 +135,7 @@ class BookController {
             const book = new BookModel({ id: bookId });
             const updatedBook = await book.update(updateData);
 
-            return res.status(200).json({
-                "status": "Ok",
-                "code": 200,
-                "message": "The book has been successfully updated.",
-                "book": updatedBook
-            });
+            return res.status(200).json(updatedBook);
         } catch (error) {
             next(error);
         }   
