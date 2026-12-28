@@ -1,6 +1,5 @@
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import app from './src/config/server.js';
-dotenv.config();
 
 const PORT = process.env.NODE_PORT || 3000
 

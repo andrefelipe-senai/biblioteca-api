@@ -46,7 +46,7 @@ class UserController {
                 typeof email !== 'string' ||
                 typeof password !== 'string' || !password.trim() 
             ) { 
-                const err = new Error('All fields are required and must be valid strings.'); 
+                const err = new Error('All fields must be valid strings.'); 
                 err.statusCode = 400; 
                 throw err; 
             }
@@ -55,7 +55,7 @@ class UserController {
             const normalizedPassword = password.trim()
 
             if(!normalizedName || !normalizedEmail) {
-                const err = new Error('All fields are required and must be valid strings.');
+                const err = new Error('All fields are required.');
                 err.statusCode = 400;
                 throw err;
             }

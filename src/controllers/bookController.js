@@ -40,7 +40,7 @@ class BookController {
         try {
             const { title, pages, quantity, is_available, user_id: bodyUserId } = req.body || {};
             const user_id = bodyUserId || 1
-            // user_id will be updated after login
+            // user_id will be updated
 
             if (typeof title !== 'string' || !title.trim()) {
                 const err = new Error('The title must be a valid string.');
