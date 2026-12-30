@@ -1,5 +1,6 @@
 import UserModel from '../models/userModel.js';
 import Password from '../utils/password.js';
+import jwt from 'jsonwebtoken';
 
 class UserController {
     
@@ -100,13 +101,30 @@ class UserController {
                 email: normalizedEmail, 
                 password: hashedPassword 
             });
+
+            
             
             await user.create();
             
+            if (!process.env.JWT_TOKEN) {
+                const err = new Error('Internal server configuration error.');
+                err.statusCode = 500;
+                throw err;
+            }
+
+            const token = jwt.sign(
+                { id: user.id, email: user.email },
+                process.env.JWT_TOKEN,
+                { expiresIn: '8h' }
+            )
+
             return res.status(201).json({
-                id: user.id,
-                name: user.name,
-                email: user.email
+                user: {
+                    id: user.id,
+                    name: user.name,
+                    email: user.email
+                }, 
+                token
             });
 
         } catch (error) {

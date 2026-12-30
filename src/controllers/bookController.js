@@ -1,4 +1,4 @@
-import BookModel from '../models/bookModel.js'
+import BookModel from '../models/bookModel.js';
 
 class BookController {
 
@@ -38,9 +38,8 @@ class BookController {
     
     static async create(req, res, next) {
         try {
-            const { title, pages, quantity, is_available, user_id: bodyUserId } = req.body || {};
-            const user_id = bodyUserId || 1
-            // user_id will be updated
+            const { title, pages, quantity, is_available } = req.body || {};
+            const user_id = req.user.id
 
             if (typeof title !== 'string' || !title.trim()) {
                 const err = new Error('The title must be a valid string.');
@@ -89,6 +88,7 @@ class BookController {
 
             return res.status(201).json({
                 id: book.id,
+                user_id: book.user_id,
                 title: book.title,
                 pages: book.pages,
                 quantity: book.quantity,

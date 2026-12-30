@@ -13,15 +13,9 @@ class UserModel {
         this.password = password;
     }
 
-    async create() {
-        const [id] = await db('users')
-            .insert({
-                name: this.name,
-                email: this.email,
-                password: this.password
-            });
-
-        this.id = id;
+    static list() {
+        return db('users')
+            .select('id', 'name', 'email');
     }
 
     static async findById(id) {
@@ -44,9 +38,15 @@ class UserModel {
         return new UserModel(userData);
     }
 
-    static list() {
-        return db('users')
-            .select('id', 'name', 'email')
+    async create() {
+        const [id] = await db('users')
+            .insert({
+                name: this.name,
+                email: this.email,
+                password: this.password
+            });
+
+        this.id = id;
     }
 }   
 

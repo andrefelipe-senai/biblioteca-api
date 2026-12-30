@@ -1,18 +1,18 @@
 import bcrypt from 'bcrypt';
 
-const  SALT_ROUNDS = 10;
+const SALT_ROUNDS = 10;
 
 class Password {
     static async hash(password) {
-        const plainPassword = String(password);
+        const pepperedPassword = String(password) + process.env.PEPPER;
 
-        return await bcrypt.hash(plainPassword, SALT_ROUNDS);
+        return await bcrypt.hash(String(pepperedPassword), SALT_ROUNDS);
     };
 
     static async verify(password, hashedPassword) {
-        const plainPassword = String(password);
+        const pepperedPassword = String(password) + process.env.PEPPER;
 
-        return await bcrypt.compare(plainPassword, hashedPassword);
+        return await bcrypt.compare(String(pepperedPassword), hashedPassword);
     };
 }
 
